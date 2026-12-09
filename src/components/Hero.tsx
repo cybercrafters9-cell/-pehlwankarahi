@@ -58,6 +58,11 @@ export default function Hero() {
     alt: "Traditional Mutton Machli Karahi simmering in desi ghee",
   });
 
+  const plate4 = useSlot("hero.plate4", {
+    url: "https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?auto=format&fit=crop&w=1800&q=85",
+    alt: "Aromatic Shinwari karahi served hot",
+  });
+
   const slides: HeroSlide[] = [
     {
       id: "signature-craft",
@@ -99,10 +104,9 @@ export default function Hero() {
       headlineAccent: "Shinwari Craft.",
       subtitle:
         "Minimalist high-flame Shinwari wok sear paired with fresh tandoori roghni naan and mint raita.",
-      image:
-        "https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?auto=format&fit=crop&w=1800&q=85",
-      alt: "Aromatic Shinwari karahi served hot",
-      dishId: plate1.dishId,
+      image: plate4.url,
+      alt: plate4.alt,
+      dishId: plate4.dishId,
     },
   ];
 
