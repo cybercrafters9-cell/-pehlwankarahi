@@ -73,7 +73,7 @@ INSERT IGNORE INTO settings (
   3000,
   '03001234567',
   '03219876543',
-  'Pehlwan Karahi & DeraGhar'
+  'Pehlwan Karahi'
 );
 
 -- Site Slots (only inserted when missing; linked to real dishes by name match where possible)

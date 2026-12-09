@@ -107,7 +107,7 @@ export async function exportSeed(): Promise<void> {
   const lines: string[] = [];
   lines.push("-- first import only");
   lines.push("-- ============================================================");
-  lines.push("-- PEHLWAN KARAHI & DERAGHAR — HOSTINGER DATABASE SEED DATA");
+  lines.push("-- PEHLWAN KARAHI — HOSTINGER DATABASE SEED DATA");
   lines.push("-- Exported from MySQL Database (Categories, Menu, Settings & Slots)");
   lines.push("-- Run this script in phpMyAdmin on Hostinger MySQL");
   lines.push("-- ============================================================\n");

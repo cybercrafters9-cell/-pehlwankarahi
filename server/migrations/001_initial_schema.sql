@@ -174,7 +174,7 @@ INSERT INTO settings (
   3000,
   '03001234567',
   '03219876543',
-  'Pehlwan Karahi & DeraGhar'
+  'Pehlwan Karahi'
 ) ON DUPLICATE KEY UPDATE id=1;
 
 -- Seed Initial 13 Homepage Site Slots

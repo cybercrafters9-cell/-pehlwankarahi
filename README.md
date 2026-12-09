@@ -1,6 +1,6 @@
-# Pehlwan Karahi & DeraGhar — Full-Stack Restaurant CMS
+# Pehlwan Karahi — Full-Stack Restaurant CMS
 
-A high-performance, production-grade restaurant web platform and dynamic Content Management System (CMS) built for **Pehlwan Karahi & DeraGhar** (Faisalabad, Pakistan).
+A high-performance, production-grade restaurant web platform and dynamic Content Management System (CMS) built for **Pehlwan Karahi** (Faisalabad, Pakistan).
 
 Designed specifically for **Hostinger Node.js + MySQL hosting**, featuring zero disk storage dependencies, client-side WebP image compression, in-database BLOB media storage, server-authoritative order pricing, and complete real-time admin control.
 
@@ -261,4 +261,4 @@ Access the management dashboard at `/admin`.
 
 ## 📄 License & Heritage
 
-© 2026 Pehlwan Karahi & DeraGhar. Authentic Pakistani Karahi House. All rights reserved.
+© 2026 Pehlwan Karahi. Authentic Pakistani Karahi House. All rights reserved.

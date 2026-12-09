@@ -1,5 +1,5 @@
 -- ============================================================
--- PEHLWAN KARAHI & DERAGHAR — COMPLETE HOSTINGER ALL-IN-ONE SQL
+-- PEHLWAN KARAHI — COMPLETE HOSTINGER ALL-IN-ONE SQL
 -- Imports all tables, default admin, initial menu, and settings.
 -- Run this directly in phpMyAdmin on Hostinger MySQL.
 -- ============================================================
