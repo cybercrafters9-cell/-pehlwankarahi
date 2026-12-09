@@ -36,7 +36,7 @@ interface SiteImagesTabProps {
 }
 
 const SECTION_DESCRIPTIONS: Record<string, string> = {
-  hero: "Hero Section — Overhead rotating flat-lay plates (1:1 circular aspect)",
+  hero: "Hero Section — Full-bleed carousel background slides (16:9 widescreen)",
   strip: "Featured Strip — Golden gradient marquee pill cards (1:1 circular)",
   bento: "Bento Grid — High-impact visual cards and promo banners",
   editorial: "Editorial Showcase — VIP card side platter photo (3:4 portrait)",
@@ -45,9 +45,10 @@ const SECTION_DESCRIPTIONS: Record<string, string> = {
 };
 
 const ASPECT_RATIO_HINTS: Record<string, string> = {
-  "hero.plate1": "1:1 Square / Circle (Min 600×600)",
-  "hero.plate2": "1:1 Square / Circle (Min 600×600)",
-  "hero.plate3": "1:1 Square / Circle (Min 600×600)",
+  "hero.plate1": "16:9 Widescreen (Min 1600×900) — Slide 1",
+  "hero.plate2": "16:9 Widescreen (Min 1600×900) — Slide 2",
+  "hero.plate3": "16:9 Widescreen (Min 1600×900) — Slide 3",
+  "hero.plate4": "16:9 Widescreen (Min 1600×900) — Slide 4",
   "strip.1": "1:1 Square / Circle (Min 300×300)",
   "strip.2": "1:1 Square / Circle (Min 300×300)",
   "strip.3": "1:1 Square / Circle (Min 300×300)",
@@ -67,6 +68,7 @@ const DISH_SLOT_KEYS = new Set([
   "hero.plate1",
   "hero.plate2",
   "hero.plate3",
+  "hero.plate4",
   "strip.1",
   "strip.2",
   "strip.3",
