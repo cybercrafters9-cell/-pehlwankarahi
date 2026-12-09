@@ -55,6 +55,7 @@ export const createDish = asyncHandler(
       category,
       tag,
       price,
+      halfPrice,
       rating,
       desc,
       description,
@@ -80,6 +81,7 @@ export const createDish = asyncHandler(
       category: category || "karahi",
       tag: tag || "Desi Special",
       price,
+      halfPrice: halfPrice ?? null,
       rating: rating || "5.0",
       desc:
         desc ||

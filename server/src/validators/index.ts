@@ -34,6 +34,14 @@ export const priceSchema = z
       .max(500000, "Price exceeds maximum allowed limit (500,000)")
   );
 
+export const optionalHalfPriceSchema = z
+  .union([
+    z.null(),
+    z.literal("").transform(() => null),
+    priceSchema,
+  ])
+  .optional();
+
 export const imageUrlSchema = z
   .string()
   .trim()
@@ -107,6 +115,7 @@ export const createDishSchema = z
       .max(60, "Tag must not exceed 60 characters")
       .optional(),
     price: priceSchema,
+    halfPrice: optionalHalfPriceSchema,
     rating: z
       .string()
       .trim()
@@ -143,6 +152,7 @@ export const updateDishSchema = z
       .max(60, "Tag must not exceed 60 characters")
       .optional(),
     price: priceSchema.optional(),
+    halfPrice: optionalHalfPriceSchema,
     rating: z
       .string()
       .trim()

@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Image from "next/image";
 import { resolveImageUrl } from "@/lib/media";
-import { Dish, CategoryItem } from "@/data/menu";
+import { Dish, CategoryItem, getHalfPrice } from "@/data/menu";
 import { Button } from "../ui/Button";
 import { Input } from "../ui/Input";
 import { Select } from "../ui/Select";
@@ -78,6 +78,7 @@ export function MenuTab({
     category: string;
     tag: string;
     price: number;
+    halfPrice: string;
     rating: string;
     desc: string;
     image: string;
@@ -89,6 +90,7 @@ export function MenuTab({
     category: categories[0]?.slug || "karahi",
     tag: "Bestseller",
     price: 1500,
+    halfPrice: "",
     rating: "4.9",
     desc: "",
     image:
@@ -106,6 +108,7 @@ export function MenuTab({
       category: categories[0]?.slug || "karahi",
       tag: "Chef's Special",
       price: 1850,
+      halfPrice: "",
       rating: "4.9",
       desc: "Cooked in traditional iron wok with vine-ripened tomatoes and desi ghee.",
       image:
@@ -130,6 +133,10 @@ export function MenuTab({
       category: dish.category,
       tag: dish.tag,
       price: dish.price,
+      halfPrice:
+        dish.halfPrice != null && dish.halfPrice > 0
+          ? String(dish.halfPrice)
+          : "",
       rating: dish.rating,
       desc: dish.desc,
       image: dish.image,
@@ -170,11 +177,18 @@ export function MenuTab({
 
     setIsSubmitting(true);
     try {
+      const trimmedHalf = form.halfPrice.trim();
+      const parsedHalfPrice = trimmedHalf !== "" ? Number(trimmedHalf) : null;
+
       const dishData = {
         name: form.name,
         category: form.category,
         tag: form.tag,
         price: Number(form.price),
+        halfPrice:
+          parsedHalfPrice !== null && !isNaN(parsedHalfPrice) && parsedHalfPrice > 0
+            ? parsedHalfPrice
+            : null,
         rating: form.rating,
         desc: form.desc,
         image: form.imageMediaId
@@ -478,10 +492,16 @@ export function MenuTab({
                 <div className="p-4 pt-3 border-t border-sand-200/80 bg-sand-100/40 flex items-center justify-between gap-2">
                   <div>
                     <span className="text-[10px] font-bold text-charcoal-700/60 uppercase block">
-                      Price
+                      Full (1 KG) / Half
                     </span>
                     <span className="font-display font-extrabold text-base text-charcoal-900">
                       Rs. {dish.price.toLocaleString()}
+                    </span>
+                    <span className="text-[11px] font-bold text-terracotta-600 block">
+                      Half: Rs. {getHalfPrice(dish.price, dish.halfPrice).toLocaleString()}
+                      {!(dish.halfPrice != null && dish.halfPrice > 0) && (
+                        <span className="text-charcoal-600/70 font-semibold"> (auto)</span>
+                      )}
                     </span>
                   </div>
 
@@ -593,15 +613,29 @@ export function MenuTab({
             />
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
             <Input
-              label="Price (PKR) *"
+              label="Full / 1 KG Price (PKR) *"
               type="number"
               required
               min="1"
               value={form.price}
               onChange={(e) => setForm({ ...form, price: Number(e.target.value) })}
             />
+
+            <div>
+              <Input
+                label="Half / 0.5 KG Price (PKR)"
+                type="number"
+                min="1"
+                placeholder={`Auto: ${Math.round(Number(form.price || 0) / 2)}`}
+                value={form.halfPrice}
+                onChange={(e) => setForm({ ...form, halfPrice: e.target.value })}
+              />
+              <p className="text-[10px] text-charcoal-600/80 mt-1">
+                Leave empty for 50% of Full (Rs. {Math.round(Number(form.price || 0) / 2).toLocaleString()})
+              </p>
+            </div>
 
             <Input
               label="Rating Score"

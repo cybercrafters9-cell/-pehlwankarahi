@@ -1,7 +1,7 @@
 "use client";
 
 import { createContext, useContext, useState, useEffect, useRef, ReactNode, useCallback } from "react";
-import { Dish, CartItem, CategoryItem, PortionSize } from "@/data/menu";
+import { Dish, CartItem, CategoryItem, PortionSize, getHalfPrice } from "@/data/menu";
 import { CompletedOrderSummary } from "@/components/cart/types";
 import { resolveImageUrl } from "@/lib/media";
 import {
@@ -31,7 +31,8 @@ interface RestaurantContextType {
     name: string,
     price: number,
     image: string,
-    portion?: PortionSize
+    portion?: PortionSize,
+    halfPrice?: number | null
   ) => void;
   updateQty: (id: number, delta: number, portion?: PortionSize) => void;
   updatePortion: (id: number, currentPortion: PortionSize, newPortion: PortionSize) => void;
@@ -73,7 +74,7 @@ function revalidateCartItems(
     if (dish && dish.isAvailable !== false) {
       const portion: PortionSize = item.portion === "half" ? "half" : "1kg";
       const isHalf = portion === "half";
-      const unitPrice = isHalf ? Math.round(dish.price / 2) : dish.price;
+      const unitPrice = isHalf ? getHalfPrice(dish.price, dish.halfPrice) : dish.price;
       const displayName = `${dish.name} (${isHalf ? "Half KG" : "1 KG"})`;
       valid.push({
         id: dish.id,
@@ -83,6 +84,7 @@ function revalidateCartItems(
         image: dish.image,
         portion,
         basePrice: dish.price,
+        halfPrice: dish.halfPrice ?? null,
       });
     }
   }
@@ -239,10 +241,14 @@ export function RestaurantProvider({ children }: { children: ReactNode }) {
       name: string,
       price: number,
       image: string,
-      portion: PortionSize = "1kg"
+      portion: PortionSize = "1kg",
+      halfPrice?: number | null
     ) => {
+      const matchedDish = dishes.find((d) => d.id === id);
+      const resolvedHalfPrice =
+        halfPrice !== undefined ? halfPrice : (matchedDish?.halfPrice ?? null);
       const isHalf = portion === "half";
-      const unitPrice = isHalf ? Math.round(price / 2) : price;
+      const unitPrice = isHalf ? getHalfPrice(price, resolvedHalfPrice) : price;
       const cleanName = name.replace(/\s*\((?:1\s*KG|Half\s*KG)\)/gi, "").trim();
       const displayName = `${cleanName} (${isHalf ? "Half KG" : "1 KG"})`;
 
@@ -267,12 +273,13 @@ export function RestaurantProvider({ children }: { children: ReactNode }) {
             image,
             portion,
             basePrice: price,
+            halfPrice: resolvedHalfPrice,
           },
         ];
       });
       showToast(`Added ${displayName} to your cart!`);
     },
-    [showToast]
+    [dishes, showToast]
   );
 
   const updateQty = useCallback(
@@ -302,7 +309,10 @@ export function RestaurantProvider({ children }: { children: ReactNode }) {
         if (!currentItem) return prev;
 
         const basePrice = currentItem.basePrice || currentItem.price;
-        const targetPrice = newPortion === "half" ? Math.round(basePrice / 2) : basePrice;
+        const targetPrice =
+          newPortion === "half"
+            ? getHalfPrice(basePrice, currentItem.halfPrice)
+            : basePrice;
         const cleanName = currentItem.name.replace(/\s*\((?:1\s*KG|Half\s*KG)\)/gi, "").trim();
         const targetName = `${cleanName} (${newPortion === "half" ? "Half KG" : "1 KG"})`;
 
