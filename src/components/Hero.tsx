@@ -256,7 +256,7 @@ export default function Hero() {
           goToSlide(diff < 0 ? activeSlide + 1 : activeSlide - 1);
         }
       }}
-      className="relative w-full rounded-4xl bg-charcoal-900 overflow-hidden shadow-card border border-sand-300/60 mb-6 sm:mb-8 min-h-[480px] sm:min-h-[540px] lg:min-h-[580px] flex flex-col justify-between"
+      className="relative w-full rounded-4xl bg-charcoal-900 overflow-hidden shadow-card border border-sand-300/60 mb-6 sm:mb-8 min-h-[440px] sm:min-h-[470px] lg:h-[calc(100svh-150px)] lg:min-h-[440px] lg:max-h-[560px] flex flex-col justify-between"
     >
       {/* Layer 1: Full-Bleed Dynamic Culinary Backdrop */}
       <div
@@ -293,7 +293,7 @@ export default function Hero() {
       />
 
       {/* Top Editorial Bar: Status Pill + Quick Search + Video Trigger */}
-      <div className="relative z-20 px-5 sm:px-8 lg:px-12 pt-5 sm:pt-7 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <div className="relative z-20 px-5 sm:px-8 lg:px-10 pt-4 sm:pt-5 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
         <div className="inline-flex items-center gap-2 bg-charcoal-800/80 backdrop-blur-md border border-saffron-400/30 w-fit px-3.5 py-1.5 rounded-full">
           <span className="w-2 h-2 rounded-full bg-terracotta-500 animate-ping" />
           <span className="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-sand-50">
@@ -336,7 +336,7 @@ export default function Hero() {
       </div>
 
       {/* Mid-Left Editorial Typography & CTAs */}
-      <div className="relative z-20 px-5 sm:px-8 lg:px-12 py-8 sm:py-10 flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+      <div className="relative z-20 px-5 sm:px-8 lg:px-10 py-4 sm:py-6 flex flex-col lg:flex-row lg:items-end justify-between gap-5">
         <div
           className={`max-w-xl transition-all duration-500 ease-out ${
             isTransitioning
@@ -345,7 +345,7 @@ export default function Hero() {
           }`}
         >
           {/* Eyebrow */}
-          <div className="inline-flex items-center gap-2.5 mb-3">
+          <div className="inline-flex items-center gap-2.5 mb-2">
             <span className="w-6 h-px bg-saffron-400" />
             <span className="text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.24em] text-saffron-400">
               {currentSlide.eyebrow}
@@ -353,7 +353,7 @@ export default function Hero() {
           </div>
 
           {/* Serif + Display Headline */}
-          <h1 className="font-serif text-3xl sm:text-5xl lg:text-[3.4rem] font-bold text-sand-50 leading-[1.08] tracking-tight drop-shadow-[0_6px_24px_rgba(0,0,0,0.65)]">
+          <h1 className="font-serif text-3xl sm:text-4xl lg:text-[2.85rem] xl:text-[3.15rem] font-bold text-sand-50 leading-[1.06] tracking-tight drop-shadow-[0_6px_24px_rgba(0,0,0,0.65)]">
             {currentSlide.headlineLine1} <br />
             <span className="bg-gradient-to-r from-terracotta-400 via-terracotta-500 to-saffron-400 bg-clip-text text-transparent">
               {currentSlide.headlineAccent}
@@ -361,12 +361,12 @@ export default function Hero() {
           </h1>
 
           {/* Subtitle */}
-          <p className="mt-3.5 sm:mt-4 text-xs sm:text-sm md:text-[15px] text-sand-200/90 leading-relaxed max-w-md font-sans">
+          <p className="mt-2.5 sm:mt-3 text-xs sm:text-sm md:text-[15px] text-sand-200/90 leading-relaxed max-w-md font-sans">
             {currentSlide.subtitle}
           </p>
 
           {/* Action Buttons */}
-          <div className="mt-6 flex flex-wrap items-center gap-2.5 sm:gap-3">
+          <div className="mt-4 sm:mt-5 flex flex-wrap items-center gap-2.5 sm:gap-3">
             <button
               type="button"
               onClick={() => scrollTo("interactive-menu")}
@@ -425,7 +425,7 @@ export default function Hero() {
       </div>
 
       {/* Bottom Center 4-Dot Slider Pagination */}
-      <div className="relative z-20 pb-5 pt-1 px-6 flex items-center justify-center">
+      <div className="relative z-20 pb-3.5 sm:pb-4 pt-1 px-6 flex items-center justify-center">
         <div
           role="tablist"
           aria-label="Culinary Showcase Slides"
