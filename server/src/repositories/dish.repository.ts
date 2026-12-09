@@ -11,6 +11,7 @@ interface DishRow extends RowDataPacket {
   name: string;
   tag: string;
   price: number;
+  half_price: number | null;
   rating: string;
   description: string;
   image_media_id: number | null;
@@ -24,6 +25,7 @@ export interface CreateDishInput {
   category: string; // slug or ID string/number
   tag?: string;
   price: number;
+  halfPrice?: number | null;
   rating?: string;
   desc?: string;
   description?: string;
@@ -39,6 +41,7 @@ export interface UpdateDishInput {
   category?: string;
   tag?: string;
   price?: number;
+  halfPrice?: number | null;
   rating?: string;
   desc?: string;
   description?: string;
@@ -64,6 +67,7 @@ function mapRow(row: DishRow): MenuItem {
     categoryName: row.category_name,
     tag: row.tag,
     price: row.price,
+    halfPrice: row.half_price ?? null,
     rating: row.rating,
     desc: row.description,
     image: resolveImageUrl(row.image_media_id, row.image_url),
@@ -152,16 +156,18 @@ export const dishRepository = {
       }
     }
     const imageUrl = data.imageUrl ?? data.image ?? null;
+    const halfPrice = data.halfPrice ?? null;
 
     const res = await execute(
       `INSERT INTO dishes 
-       (category_id, name, tag, price, rating, description, image_media_id, image_url, is_available, sort_order)
-       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+       (category_id, name, tag, price, half_price, rating, description, image_media_id, image_url, is_available, sort_order)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
       [
         categoryId,
         data.name,
         tag,
         data.price,
+        halfPrice,
         rating,
         description,
         imageMediaId,
@@ -190,6 +196,8 @@ export const dishRepository = {
     const name = updates.name ?? existing.name;
     const tag = updates.tag ?? existing.tag;
     const price = updates.price !== undefined ? updates.price : existing.price;
+    const halfPrice =
+      updates.halfPrice !== undefined ? updates.halfPrice : existing.half_price;
     const rating = updates.rating ?? existing.rating;
     const description =
       updates.description ?? updates.desc ?? existing.description;
@@ -230,6 +238,7 @@ export const dishRepository = {
         name = ?,
         tag = ?,
         price = ?,
+        half_price = ?,
         rating = ?,
         description = ?,
         image_media_id = ?,
@@ -242,6 +251,7 @@ export const dishRepository = {
         name,
         tag,
         price,
+        halfPrice,
         rating,
         description,
         imageMediaId,

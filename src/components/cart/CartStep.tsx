@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { resolveImageUrl } from "@/lib/media";
 import { CookingPot, Plus, Minus, ArrowRight, AlertCircle, Clock } from "lucide-react";
-import { CartItem, PortionSize } from "@/data/menu";
+import { CartItem, PortionSize, getHalfPrice } from "@/data/menu";
 import { RestaurantSettings } from "@/services/api";
 import { getDeliverySchedule } from "./types";
 
@@ -48,7 +48,7 @@ export default function CartStep({
           cart.map((item) => {
             const currentPortion: PortionSize = item.portion || "1kg";
             const base1kg = currentPortion === "half" ? (item.basePrice || item.price * 2) : (item.basePrice || item.price);
-            const halfPrice = Math.round(base1kg / 2);
+            const halfPrice = getHalfPrice(base1kg, item.halfPrice);
 
             return (
               <div

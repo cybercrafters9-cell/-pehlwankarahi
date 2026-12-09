@@ -7,6 +7,7 @@ export interface MenuItem {
   categoryName?: string;
   tag: string;
   price: number;
+  halfPrice?: number | null;
   rating: string;
   desc: string;
   image: string;

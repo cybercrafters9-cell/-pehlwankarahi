@@ -13,6 +13,7 @@ export interface Dish {
   categoryName?: string;
   tag: string;
   price: number;
+  halfPrice?: number | null;
   rating: string;
   desc: string;
   image: string;
@@ -31,4 +32,15 @@ export interface CartItem {
   image: string;
   portion?: PortionSize;
   basePrice?: number;
+  halfPrice?: number | null;
+}
+
+export function getHalfPrice(
+  fullPrice: number,
+  customHalfPrice?: number | null
+): number {
+  if (customHalfPrice != null && customHalfPrice > 0) {
+    return customHalfPrice;
+  }
+  return Math.round(fullPrice / 2);
 }

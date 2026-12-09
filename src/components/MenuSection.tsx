@@ -4,7 +4,7 @@ import { useState } from "react";
 import Image from "next/image";
 import { resolveImageUrl } from "@/lib/media";
 import { useRestaurant } from "@/context/RestaurantContext";
-import { PortionSize } from "@/data/menu";
+import { PortionSize, getHalfPrice } from "@/data/menu";
 import { Star, Plus, X } from "lucide-react";
 
 export default function MenuSection() {
@@ -182,7 +182,7 @@ export default function MenuSection() {
                   <span className="font-display font-extrabold text-base text-charcoal-900">
                     Rs. {(
                       (selectedPortions[dish.id] || "1kg") === "half"
-                        ? Math.round(dish.price / 2)
+                        ? getHalfPrice(dish.price, dish.halfPrice)
                         : dish.price
                     ).toLocaleString()}
                   </span>
@@ -194,7 +194,8 @@ export default function MenuSection() {
                       dish.name,
                       dish.price,
                       dish.image,
-                      selectedPortions[dish.id] || "1kg"
+                      selectedPortions[dish.id] || "1kg",
+                      dish.halfPrice
                     )
                   }
                   className="bg-charcoal-900 hover:bg-terracotta-500 text-white text-xs font-bold px-4 py-2.5 rounded-full transition-colors flex items-center gap-1.5 shadow cursor-pointer"

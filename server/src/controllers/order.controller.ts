@@ -39,7 +39,11 @@ export const createOrder = asyncHandler(
       }
 
       const isHalf = item.portion === "half";
-      const unitPrice = isHalf ? Math.round(dish.price / 2) : dish.price;
+      const unitPrice = isHalf
+        ? dish.halfPrice != null && dish.halfPrice > 0
+          ? dish.halfPrice
+          : Math.round(dish.price / 2)
+        : dish.price;
       const itemName = isHalf ? `${dish.name} (Half KG)` : `${dish.name} (1 KG)`;
 
       resolvedItems.push({
